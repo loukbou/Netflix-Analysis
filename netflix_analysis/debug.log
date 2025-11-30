@@ -1,0 +1,51 @@
+[0m11:58:11  Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f4754b0e80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f474430820>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f4744307c0>]}
+[0m11:58:11  Running with dbt=1.10.15
+[0m11:58:11  running dbt with arguments {'log_format': 'default', 'fail_fast': 'False', 'empty': 'None', 'quiet': 'False', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'debug': 'True', 'log_path': '/home/bouchra/Documents/dbt_project/netflix_analysis/logs', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'static_parser': 'True', 'target_path': 'None', 'invocation_command': 'dbt seed --select seed_movie_release_dates --debug', 'cache_selected_only': 'False', 'version_check': 'True', 'partial_parse': 'True', 'warn_error': 'None', 'profiles_dir': '/home/bouchra/.dbt', 'write_json': 'True', 'printer_width': '80', 'log_cache_events': 'False', 'no_print': 'None', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m11:58:12  Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd494103a-6953-45d1-987f-c4bfb769465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f474642920>]}
+[0m11:58:12  Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd494103a-6953-45d1-987f-c4bfb769465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f47537c130>]}
+[0m11:58:12  Registered adapter: snowflake=1.9.0
+[0m11:58:12  checksum: 14a228079bd6df63ba81633f9a3cf44ecfaa31056ac397c602753ec895dbf885, vars: {}, profile: , target: , version: 1.10.15
+[0m11:58:12  Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:58:12  Partial parsing enabled, no changes found, skipping parsing
+[0m11:58:12  Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd494103a-6953-45d1-987f-c4bfb769465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f472b8ce50>]}
+[0m11:58:13  Wrote artifact WritableManifest to /home/bouchra/Documents/dbt_project/netflix_analysis/target/manifest.json
+[0m11:58:13  Wrote artifact SemanticManifest to /home/bouchra/Documents/dbt_project/netflix_analysis/target/semantic_manifest.json
+[0m11:58:13  Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd494103a-6953-45d1-987f-c4bfb769465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f472d61480>]}
+[0m11:58:13  Found 12 models, 1 seed, 498 macros
+[0m11:58:13  Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd494103a-6953-45d1-987f-c4bfb769465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f472b8e710>]}
+[0m11:58:13  
+[0m11:58:13  Concurrency: 2 threads (target='dev')
+[0m11:58:13  
+[0m11:58:13  Acquiring new snowflake connection 'master'
+[0m11:58:13  Acquiring new snowflake connection 'list_MOVIELENS'
+[0m11:58:13  Using snowflake connection "list_MOVIELENS"
+[0m11:58:13  On list_MOVIELENS: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "netflix_analysis", "target_name": "dev", "connection_name": "list_MOVIELENS"} */
+show terse schemas in database MOVIELENS
+    limit 10000
+[0m11:58:13  Opening a new connection, currently in state init
+[0m11:58:16  SQL status: SUCCESS 4 in 3.449 seconds
+[0m11:58:16  Re-using an available connection from the pool (formerly list_MOVIELENS, now create_MOVIELENS_)
+[0m11:58:16  Creating schema "database: "MOVIELENS"
+"
+[0m11:58:16  Using snowflake connection "create_MOVIELENS_"
+[0m11:58:16  On create_MOVIELENS_: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "netflix_analysis", "target_name": "dev", "connection_name": "create_MOVIELENS_"} */
+create schema if not exists MOVIELENS.
+[0m11:58:16  Snowflake adapter: Snowflake query id: 01c0a60e-0307-b2a1-0005-05060002b026
+[0m11:58:16  Snowflake adapter: Snowflake error: 001003 (42000): SQL compilation error:
+syntax error line 1 at position 38 unexpected '<EOF>'.
+[0m11:58:16  Snowflake adapter: Error running SQL: macro create_schema
+[0m11:58:16  Snowflake adapter: Rolling back transaction.
+[0m11:58:16  Connection 'master' was properly closed.
+[0m11:58:16  Connection 'create_MOVIELENS_' was left open.
+[0m11:58:16  On create_MOVIELENS_: Close
+[0m11:58:17  
+[0m11:58:17  Finished running  in 0 hours 0 minutes and 3.96 seconds (3.96s).
+[0m11:58:17  Encountered an error:
+Database Error
+  001003 (42000): SQL compilation error:
+  syntax error line 1 at position 38 unexpected '<EOF>'.
+[0m11:58:17  Resource report: {"command_name": "seed", "command_success": false, "command_wall_clock_time": 5.8534427, "process_in_blocks": "0", "process_kernel_time": 0.317655, "process_mem_max_rss": "132288", "process_out_blocks": "1104", "process_user_time": 4.651953}
+[0m11:58:17  Command `dbt seed` failed at 12:58:17.130776 after 5.86 seconds
+[0m11:58:17  Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f4754b0e80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f472ba6530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71f472ba7490>]}
+[0m11:58:17  Flushing usage events
+[0m11:58:22  An error was encountered while trying to flush usage events

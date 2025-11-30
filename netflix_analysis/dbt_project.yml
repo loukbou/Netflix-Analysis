@@ -1,0 +1,55 @@
+name: 'netflix_analysis'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'netflix_analysis'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+  netflix_analysis:
+    +materialized: view
+
+    staging: 
+      +database: MOVIELENS 
+      +schema: TRANSFORM
+      +materialized: view
+
+    dim:
+      +database: MOVIELENS
+      +schema: TRANSFORM
+      +materialized: table
+
+    fact:
+      +database: MOVIELENS
+      +schema: TRANSFORM
+      +materialized: table
+
+    mart:
+      +database: MOVIELENS
+      +schema: TRANSFORM
+      +materialized: table
+
+seeds:
+  netflix_analysis:
+    +database: MOVIELENS
+    +schema: SEED
+    +quote_columns: false
+
